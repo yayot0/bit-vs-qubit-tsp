@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #0b1021;
+  --bg-panel: #131b36;
+  --bg-panel-raised: #1a2444;
+  --line: #2a3660;
+
+  --text: #e9edf5;
+  --text-muted: #7c8aae;
+
+  --classic: #f2a65a;
+  --classic-dim: #6b4e2d;
+  --quantum: #4fe3c1;
+  --quantum-dim: #2d6b5c;
+
+  --danger: #f2725a;
+
+  --font-display: 'Newsreader', serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(79, 227, 193, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(242, 166, 90, 0.06), transparent 40%);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar .brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.topbar .brand span { color: var(--quantum); }
+
+.topbar-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.case-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* ---------- Mode tabs (clásico / cuántico) ---------- */
+.mode-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 28px 0 22px;
+}
+
+.mode-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-tab .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.mode-tab.classic .dot { background: var(--classic-dim); }
+.mode-tab.quantum .dot { background: var(--quantum-dim); }
+
+.mode-tab.classic.current {
+  color: var(--classic);
+  border-color: var(--classic-dim);
+  background: rgba(242, 166, 90, 0.08);
+}
+.mode-tab.classic.current .dot { background: var(--classic); }
+
+.mode-tab.quantum.current {
+  color: var(--quantum);
+  border-color: var(--quantum-dim);
+  background: rgba(79, 227, 193, 0.08);
+}
+.mode-tab.quantum.current .dot { background: var(--quantum); }
+
+/* ---------- Case view shell ---------- */
+.case-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 32px 60px;
+}
+
+.case-header { margin-bottom: 24px; }
+.case-header .case-tag { margin-bottom: 8px; }
+.case-header h1 { font-size: 1.9rem; margin-bottom: 8px; }
+.case-header p {
+  color: var(--text-muted);
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+.placeholder-box {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* ---------- Layout: canvas compartido + panel lateral que cambia ---------- */
+.tsp-layout {
+  display: grid;
+  grid-template-columns: 640px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .tsp-layout { grid-template-columns: 1fr; }
+}
+
+#tsp-canvas {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 640px;
+  display: block;
+}
+
+.tsp-side {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Solo se ve el panel lateral del modo activo (clásico o cuántico) */
+.mode-panel { display: none; }
+.mode-panel.active { display: flex; }
+
+.tsp-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat-block { display: flex; flex-direction: column; gap: 4px; }
+
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat-value { font-size: 1.3rem; }
+.stat-value.quantum-text { color: var(--quantum); }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ctrl-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ctrl-btn:hover { border-color: var(--text-muted); }
+.ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.ctrl-btn.quantum {
+  border-color: var(--quantum-dim);
+  color: var(--quantum);
+}
+.ctrl-btn.quantum:hover { background: rgba(79, 227, 193, 0.1); }
+
+.result-msg {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  margin: 0;
+}
+.result-msg.quantum-text { color: var(--quantum); }

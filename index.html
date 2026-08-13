@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bit vs Qubit — Ruta óptima del dron</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">bit <span>//</span> qubit</div>
+    <div class="topbar-sub mono">Caso 1 · Ruta óptima de entrega</div>
+  </div>
+
+  <section class="case-shell">
+    <div class="case-header">
+      <div class="case-tag mono">TSP · 5 puntos fijos</div>
+      <h1>El dron y las 5 paradas</h1>
+      <p>
+        Un dron debe visitar 5 puntos fijos en el mapa y regresar por el camino más corto.
+        Compara cómo lo resuelve una computadora clásica (bit: prueba ruta por ruta) contra
+        cómo lo "resuelve" una cuántica (qubit: sostiene todas las rutas a la vez y va
+        inclinando la probabilidad hacia la más corta, iteración por iteración).
+      </p>
+    </div>
+
+    <!-- Tabs para cambiar entre modo clásico y modo cuántico -->
+    <div class="mode-tabs">
+      <button class="mode-tab classic current" data-mode="classic">
+        <span class="dot"></span> Modo clásico
+      </button>
+      <button class="mode-tab quantum" data-mode="quantum">
+        <span class="dot"></span> Modo cuántico
+      </button>
+    </div>
+
+    <div class="tsp-layout">
+      <!-- El canvas es UNO SOLO, compartido por ambos modos.
+           Lo que cambia es qué dibuja tsp.js en él según el modo activo. -->
+      <canvas id="tsp-canvas" width="640" height="380"></canvas>
+
+      <div class="tsp-side">
+
+        <!-- ===== LADO: MODO CLÁSICO ===================================
+             ⚠️ A RELLENAR POR TU COMPAÑERO.
+             Puede usar libremente: POINTS, distance(), routeDistance(),
+             ALL_ROUTES y drawPoints()/drawRoute() ya definidas en tsp.js
+             (sección "COMPARTIDA"). Solo debe evitar tocar esa sección
+             ni la sección "MODO CUÁNTICO".
+        ============================================================= -->
+        <div id="mode-classic" class="mode-panel active tsp-panel">
+          <div class="placeholder-box">
+            — pendiente: tu compañero arma aquí el modo clásico
+            (fuerza bruta, ruta por ruta, contador, botones) —
+          </div>
+        </div>
+
+        <!-- ===== LADO: MODO CUÁNTICO ===== -->
+        <div id="mode-quantum" class="mode-panel tsp-panel">
+          <div class="stat-block">
+            <div class="stat-label">Iteraciones</div>
+            <div class="stat-value mono" id="q-stat-iter">0</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">Probabilidad de la ruta más fuerte</div>
+            <div class="stat-value mono quantum-text" id="q-stat-prob">4.2%</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">Estado</div>
+            <div class="stat-value mono" id="q-stat-state">Superposición</div>
+          </div>
+
+          <div class="controls">
+            <button id="q-btn-play" class="ctrl-btn quantum">▶ Amplificar</button>
+            <button id="q-btn-step" class="ctrl-btn">Paso a paso</button>
+            <button id="q-btn-measure" class="ctrl-btn quantum">◎ Medir</button>
+            <button id="q-btn-reset" class="ctrl-btn">Reiniciar</button>
+          </div>
+
+          <p id="quantum-result" class="result-msg quantum-text"></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Alterna entre el tab "Modo clásico" y "Modo cuántico"
+    // y muestra/oculta el panel lateral correspondiente (el canvas no cambia).
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('current'));
+        tab.classList.add('current');
+
+        const mode = tab.dataset.mode;
+        document.getElementById('mode-classic').classList.toggle('active', mode === 'classic');
+        document.getElementById('mode-quantum').classList.toggle('active', mode === 'quantum');
+
+        // Al cambiar de modo, redibujamos el canvas según el modo activo,
+        // para que no se quede pintado el estado del modo anterior.
+        if (mode === 'quantum' && typeof drawQuantumSuperposition === 'function') {
+          drawQuantumSuperposition();
+        }
+        if (mode === 'classic' && typeof drawPoints === 'function') {
+          drawPoints(); // tu compañero puede cambiar esto por su propio redibujo
+        }
+      });
+    });
+  </script>
+
+  <script src="tsp.js"></script>
+</body>
+</html>
