@@ -98,7 +98,240 @@ function drawRoute(route, color, opacity = 1) {
 //   4. Al terminar, resaltar la ruta más corta encontrada.
 // ============================================
 
-// (vacío por ahora)
+// ============================================
+// SECCIÓN MODO CLÁSICO
+// ============================================
+
+// Estado del modo clásico
+let classicIndex = 0;
+let classicBestRoute = null;
+let classicBestDistance = Infinity;
+let classicTimer = null;
+
+// Referencias al HTML
+const cStatRoutes = document.getElementById('c-stat-routes');
+const cStatDistance = document.getElementById('c-stat-distance');
+const cResultMsg = document.getElementById('classic-result');
+const cBtnStart = document.getElementById('c-btn-start');
+const cBtnStep = document.getElementById('c-btn-step');
+const cBtnReset = document.getElementById('c-btn-reset');
+
+
+// Actualiza las estadísticas del modo clásico
+function updateClassicStats() {
+
+    cStatRoutes.textContent =
+        `${classicIndex} / ${ALL_ROUTES.length}`;
+
+    if (classicBestRoute !== null) {
+
+        cStatDistance.textContent =
+            `${classicBestDistance.toFixed(1)} px`;
+
+    } else {
+
+        cStatDistance.textContent = '—';
+
+    }
+}
+
+
+// Ejecuta una ruta
+function classicStep() {
+
+    // Si ya se revisaron las 24 rutas,
+    // termina el algoritmo.
+    if (classicIndex >= ALL_ROUTES.length) {
+
+        stopClassic();
+
+        return;
+    }
+
+
+    // Obtener la ruta actual
+    const route = ALL_ROUTES[classicIndex];
+
+
+    // Calcular su distancia
+    const currentDistance =
+        routeDistance(route);
+
+
+    // Dibujar los puntos
+    drawPoints();
+
+
+    // Dibujar la ruta que estamos probando
+    drawRoute(
+        route,
+        '#f2a65a',
+        0.35
+    );
+
+
+    // Comprobar si esta ruta es la mejor
+    if (currentDistance < classicBestDistance) {
+
+        classicBestDistance =
+            currentDistance;
+
+        classicBestRoute =
+            [...route];
+
+    }
+
+
+    // Aumentar contador
+    classicIndex++;
+
+
+    // Actualizar estadísticas
+    updateClassicStats();
+
+
+    // Dibujar nuevamente la mejor ruta encontrada
+    if (classicBestRoute !== null) {
+
+        drawRoute(
+            classicBestRoute,
+            '#f2a65a',
+            1
+        );
+
+    }
+
+
+    // Si ya terminó de revisar las 24
+    if (classicIndex >= ALL_ROUTES.length) {
+
+        stopClassic();
+
+
+        drawPoints();
+
+
+        drawRoute(
+            classicBestRoute,
+            '#f2a65a',
+            1
+        );
+
+
+        cResultMsg.textContent =
+            `Ruta óptima: ${classicBestRoute.join(' → ')} | ` +
+            `Distancia: ${classicBestDistance.toFixed(1)} px`;
+    }
+}
+
+
+// Inicia la ejecución automática
+function startClassic() {
+
+    if (classicTimer !== null) {
+        return;
+    }
+
+
+    if (classicIndex >= ALL_ROUTES.length) {
+        return;
+    }
+
+
+    cBtnStart.textContent =
+        '⏸ Pausar';
+
+
+    classicTimer =
+        setInterval(
+            classicStep,
+            400
+        );
+}
+
+
+// Detiene la ejecución automática
+function stopClassic() {
+
+    clearInterval(classicTimer);
+
+    classicTimer = null;
+
+    cBtnStart.textContent =
+        '▶ Ejecutar';
+}
+
+
+// ============================================
+// BOTÓN EJECUTAR
+// ============================================
+
+cBtnStart.addEventListener(
+    'click',
+    () => {
+
+        if (classicTimer !== null) {
+
+            stopClassic();
+
+        } else {
+
+            startClassic();
+
+        }
+
+    }
+);
+
+
+// ============================================
+// BOTÓN PASO A PASO
+// ============================================
+
+cBtnStep.addEventListener(
+    'click',
+    () => {
+
+        stopClassic();
+
+        classicStep();
+
+    }
+);
+
+
+// ============================================
+// BOTÓN REINICIAR
+// ============================================
+
+cBtnReset.addEventListener(
+    'click',
+    () => {
+
+        stopClassic();
+
+
+        classicIndex = 0;
+
+        classicBestRoute = null;
+
+        classicBestDistance = Infinity;
+
+
+        cResultMsg.textContent = '';
+
+
+        updateClassicStats();
+
+
+        drawPoints();
+
+    }
+);
+
+
+// Estado inicial
+updateClassicStats();
 
 
 // ============================================

@@ -50,11 +50,78 @@
              ni la sección "MODO CUÁNTICO".
         ============================================================= -->
         <div id="mode-classic" class="mode-panel active tsp-panel">
-          <div class="placeholder-box">
-            — pendiente: tu compañero arma aquí el modo clásico
-            (fuerza bruta, ruta por ruta, contador, botones) —
-          </div>
+
+    <div class="stat-block">
+        <div class="stat-label">
+            Rutas evaluadas
         </div>
+
+        <div
+            id="c-stat-routes"
+            class="stat-value mono"
+        >
+            0 / 24
+        </div>
+    </div>
+
+
+    <div class="stat-block">
+        <div class="stat-label">
+            Mejor distancia
+        </div>
+
+        <div
+            id="c-stat-distance"
+            class="stat-value mono classic-text"
+        >
+            —
+        </div>
+    </div>
+
+
+    <div class="stat-block">
+        <div class="stat-label">
+            Método
+        </div>
+
+        <div class="stat-value mono">
+            Fuerza bruta
+        </div>
+    </div>
+
+
+    <div class="controls">
+
+        <button
+            id="c-btn-start"
+            class="ctrl-btn"
+        >
+            ▶ Ejecutar
+        </button>
+
+        <button
+            id="c-btn-step"
+            class="ctrl-btn"
+        >
+            Paso a paso
+        </button>
+
+        <button
+            id="c-btn-reset"
+            class="ctrl-btn"
+        >
+            Reiniciar
+        </button>
+
+    </div>
+
+
+    <p
+        id="classic-result"
+        class="result-msg classic-text"
+    ></p>
+
+</div>
 
         <!-- ===== LADO: MODO CUÁNTICO ===== -->
         <div id="mode-quantum" class="mode-panel tsp-panel">
